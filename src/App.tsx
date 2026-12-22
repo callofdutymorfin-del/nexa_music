@@ -8,7 +8,6 @@ import {
 } from './audio/eqPresets';
 import { AmbientBackground } from './components/AmbientBackground';
 import { EqualizerPanel } from './components/EqualizerPanel';
-import { ExportWindowsSourceButton } from './components/ExportWindowsSourceButton';
 import { FullscreenPlayer } from './components/FullscreenPlayer';
 import { ImportMusicModal } from './components/ImportMusicModal';
 import { LibraryView } from './components/LibraryView';
@@ -1637,9 +1636,6 @@ export default function App() {
         onReset={handleResetTrackMetadata}
         onClose={() => setEditingTrackId(null)}
       />
-
-      {/* Preview-Only Windows Source ZIP Export Button (hidden in Electron desktop app) */}
-      <ExportWindowsSourceButton />
     </div>
   );
 }
