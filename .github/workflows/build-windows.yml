@@ -1,0 +1,40 @@
+name: Build Windows Installer
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Generate App Icon
+        run: npm run generate-icon
+
+      - name: Build Frontend
+        run: npm run build
+
+      - name: Build Windows Installer
+        run: npx electron-builder --win nsis --x64 --publish never
+
+      - name: Upload Installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEXA-MUSIC-Windows
+          path: release/*.exe
+          if-no-files-found: error
